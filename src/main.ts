@@ -6,9 +6,8 @@ import * as dotenv from 'dotenv';
 async function bootstrap() {
   dotenv.config();
   const app = await NestFactory.create(AppModule);
-  const port = Number(process.env.PORT);
+  const port = Number(process.env.PORT) || 3000;
   app.enableCors();
-  // await app.listen(+port);
 
   app.getHttpAdapter().get('/', (req, res) => res.send({ message: 'Server Running Successfully!' }));
 
