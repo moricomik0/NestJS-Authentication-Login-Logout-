@@ -6,7 +6,7 @@ dotenv.config();
 
 @Injectable()
 export class DatabaseService implements OnModuleInit, OnModuleDestroy {
-  pool: mysql.Pool;
+pool!: mysql.Pool;
 
   async onModuleInit() {
     this.pool = mysql.createPool({
